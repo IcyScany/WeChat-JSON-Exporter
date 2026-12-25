@@ -19,7 +19,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="wechat-json-exporter")
     parser.add_argument("--account", type=Path, help="WeChat 4.x account directory")
     parser.add_argument("--conversation", required=True, help="Conversation id")
-    parser.add_argument("--output", required=True, type=Path, help="Destination JSON path")
+    parser.add_argument(
+        "--output",
+        nargs="?",
+        type=Path,
+        default=Path("data") / "chat.json",
+        help="Destination JSON path (default: data/chat.json)",
+    )
     parser.add_argument("--start", type=_datetime)
     parser.add_argument("--end", type=_datetime)
     return parser

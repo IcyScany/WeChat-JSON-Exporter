@@ -47,3 +47,10 @@ wechat-json-exporter-gui
 ```
 
 打包完成后，可执行文件位于 `build\wechat-json-exporter\wechat-json-exporter.exe`。
+
+默认 JSON 输出路径为项目当前目录下的 `data\chat.json`。也可以通过界面或命令行参数指定其他位置：
+
+```powershell
+.venv\Scripts\python.exe -m wechat_json_exporter.cli --conversation wxid_example
+.venv\Scripts\python.exe -m wechat_json_exporter.cli --conversation wxid_example --output outputs\chat.json
+```
