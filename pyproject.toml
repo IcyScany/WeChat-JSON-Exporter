@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-json-exporter"
+version = "0.1.0"
+description = "WeChat JSON Exporter - lightweight local chat JSON export for Windows."
+requires-python = ">=3.11"
+dependencies = [
+  "frida>=17,<18",
+  "pycryptodome>=3.21,<4",
+  "pywinauto>=0.6.9,<1",
+  "zstandard>=0.23,<1",
+  "PySide6>=6.7,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2,<9"]
+
+[project.scripts]
+wechat-json-exporter = "wechat_json_exporter.cli:main"
+wechat-json-exporter-gui = "wechat_json_exporter.ui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wechat_json_exporter"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
